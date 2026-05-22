@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings — PQFlow Pro Admin</title>
+
+  <!-- PWA Manifest & Favicon -->
+  <link rel="manifest" href="../../manifest.json" />
+  <link rel="icon" href="../../favicon.ico" />
+
+  <!-- Global Styles -->
+  <link rel="stylesheet" href="../../styles/style.css" />
+  <!-- Admin Dashboard Styles -->
+  <link rel="stylesheet" href="../../styles/admin/dashboard.css" />
+  <!-- Admin Settings Styles -->
+  <link rel="stylesheet" href="../../styles/admin/settings.css" />
+</head>
+<body>
+  <!-- Skip Link -->
+  <a href="#main-settings" class="skip-link">Skip to settings panel</a>
+
+  <!-- Layout: Sidebar + Main -->
+  <div class="dashboard-layout">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar" role="navigation">
+      <ul class="sidebar-menu">
+        <li><a href="index.html"><span aria-hidden="true">🗂️</span> Manage Queues</a></li>
+        <li><a href="dashboard.html"><span aria-hidden="true">📊</span> Overview</a></li>
+        <!-- <li><a href="history.html"><span aria-hidden="true">📁</span> History</a></li>
+        <li><a href="export.html"><span aria-hidden="true">⬇️</span> Export Data</a></li> -->
+        <li><a href="settings.html" class="active"><span aria-hidden="true">⚙️</span> Settings</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Settings Content -->
+    <main id="main-settings" class="dashboard-content" role="main">
+      <div class="container">
+        <h1>System & Counter Settings</h1>
+
+        <!-- System Identity -->
+        <section class="settings-section">
+          <h2>System Identity</h2>
+          <div class="form-group">
+            <label for="system-name">Organization Name</label>
+            <input type="text" id="system-name" placeholder="e.g. RS Sutomo / Bengkel Sumono" />
+          </div>
+        </section>
+
+      <!-- Operating Hours -->
+      <section class="settings-section">
+        <h2>Operating Hours</h2>
+        <p class="note">Users outside active hours will see “Service Not Yet Open.”</p>
+
+        <!-- Mode Toggle -->
+        <div class="form-group">
+          <label>
+            <input type="radio" name="hours-mode" value="custom" checked />
+            Use Custom Hours
+          </label>
+          <label class="ml-sm">
+            <input type="radio" name="hours-mode" value="disabled" />
+            Disable Operating Hours
+          </label>
+          <label class="ml-sm">
+            <input type="radio" name="hours-mode" value="24h" />
+            24-Hour Service
+          </label>
+        </div>
+
+        <!-- Custom Hours Inputs -->
+        <div id="custom-hours" class="hours-grid">
+          <div class="form-group">
+            <label for="open-time">Open Time</label>
+            <input type="time" id="open-time" />
+          </div>
+          <div class="form-group">
+            <label for="close-time">Close Time</label>
+            <input type="time" id="close-time" />
+          </div>
+        </div>
+      </section>
+
+        <div>
+        <!-- …after the “Manage Counters” section… -->
+    <section class="settings-section">
+      <h2>Organization Link</h2>
+      <div class="form-group">
+        <button id="gen-link-btn" class="btn btn-outline">Generate Link & QR‑Code</button>
+      </div>
+      <div class="form-group" style="display: none;" id="link-group">
+        <label for="org-link">Your Join URL</label>
+        <a id="org-link" href="#" target="_blank" class="form-control link-control"></a>
+      </div>
+      <div class="form-group" style="display: none;" id="qr-group">
+        <div id="qr-canvas"></div>
+      </div>
+    </section>
+
+  </div>
+
+        <!-- Counter Settings -->
+        <section class="settings-section">
+          <h2>Manage Counters</h2>
+
+          <!-- Counter Table -->
+          <div class="table-wrapper">
+            <table class="data-table" aria-describedby="counters-desc">
+              <caption id="counters-desc" class="visually-hidden">
+                List of service counters with edit and delete actions.
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Counter ID</th>
+                  <th scope="col">Label</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="counters-body">
+                <!--
+                  JS will inject rows like:
+                  <tr data-id="counter1">
+                    <td>counter1</td>
+                    <td>
+                      <input type="text" class="counter-label" value="Counter 1" />
+                    </td>
+                    <td>
+                      <button class="btn btn-outline btn-save">💾</button>
+                      <button class="btn btn-outline btn-delete">🗑️</button>
+                    </td>
+                  </tr>
+                -->
+              </tbody>
+            </table>
+          </div>
+
+          <button id="add-counter-btn" class="btn btn-outline mt-sm">+ Add Counter</button>
+        </section>
+
+
+  <!-- Save / Reset / Logout Actions -->
+  <section class="settings-actions" style="display: flex; align-items: center;">
+    <button id="save-settings-btn" class="btn btn-primary">Save All Settings</button>
+    <button id="reset-settings-btn" class="btn btn-outline ml-sm">Reset to Defaults</button>
+    <!-- Logout pushed to the right -->
+    <button id="logout-btn" class="btn btn-outline ml-auto">Logout</button>
+  </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a href="../../index.html" class="logo">PQFlow Pro</a>
+        <p>&copy; 2025 PQFlow Pro. All rights reserved.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Manage Queues</a></li>
+          <li><a href="dashboard.html">Overview</a></li>
+          <!-- <li><a href="history.html">History</a></li> -->
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Language</h4>
+        <div class="footer-actions">
+          <button id="lang-en" class="lang-btn active" aria-pressed="true">EN</button>
+          <button id="lang-id" class="lang-btn" aria-pressed="false">ID</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+
+  <!-- Inisialisasi Firestore/Auth -->
+  <script src="../../scripts/firestore.js"></script>
+
+  <!-- ROUTE GUARD -->
+  <script src="../../scripts/auth-guard.js"></script>
+
+  <!-- Script Admin / PWA / Dll -->
+  <script src="../../scripts/auth.js"></script>
+  <script src="../../scripts/pwa.js"></script>
+  <script src="../../scripts/admin/settings.js"></script>
+</body>
+</html>

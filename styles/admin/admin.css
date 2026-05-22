@@ -1,0 +1,371 @@
+/* ==========================================================================
+   Admin Panel Core Styles
+   File: styles/admin/admin.css
+   ========================================================================== */
+
+/* --------------------------
+   1. Variables & Base
+   -------------------------- */
+:root {
+  --admin-bg: #f7f9fc;
+  --admin-card: #ffffff;
+  --admin-primary: #1e40af;
+  --admin-primary-hover: #1d4ed8;
+  --admin-secondary: #4b5563;
+  --admin-border: #e5e7eb;
+  --radius: 0.5rem;
+  --spacing-xxs: 0.25rem;
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --transition: 0.2s ease-in-out;
+}
+
+/* Scoped box-sizing */
+#main-admin, 
+#main-admin * {
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   LAYOUT & GRID
+   ========================================================================== */
+.dashboard-layout {
+  display: flex;
+  background: var(--admin-bg);
+  min-height: 100vh;
+}
+
+/* ==========================================================================
+   SIDEBAR
+   ========================================================================== */
+.sidebar {
+  width: 260px;
+  background: var(--admin-card);
+  border-right: 1px solid var(--admin-border);
+  padding-top: var(--spacing-lg);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  transform: translateX(0);
+  transition: transform var(--transition);
+  z-index: 100;
+}
+.sidebar.open {
+  transform: translateX(0);
+}
+.sidebar-menu {
+  list-style: none;
+  padding: 0 var(--spacing-md);
+  margin: 0;
+}
+.sidebar-menu li {
+  margin-bottom: var(--spacing-md);
+}
+.sidebar-menu a {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-sm) var(--spacing-md);
+  color: var(--admin-secondary);
+  font-weight: 500;
+  border-radius: var(--radius);
+  transition: background var(--transition), color var(--transition);
+}
+.sidebar-menu a:hover,
+.sidebar-menu a:focus {
+  background: var(--admin-bg);
+  color: var(--admin-primary);
+}
+.sidebar-menu a.active {
+  background: var(--admin-primary);
+  color: #fff;
+}
+
+/* ==========================================================================
+   MAIN CONTENT
+   ========================================================================== */
+.dashboard-content {
+  flex: 1;
+  padding: var(--spacing-lg);
+  background: var(--admin-bg);
+  overflow-x: hidden;
+}
+
+/* ==========================================================================
+   BRANCH SELECTOR
+   ========================================================================== */
+.branch-selector {
+  margin-bottom: var(--spacing-lg);
+}
+.branch-selector label {
+  display: block;
+  margin-bottom: var(--spacing-xs);
+  font-weight: 600;
+  color: var(--admin-secondary);
+}
+.branch-selector select {
+  width: 100%;
+  padding: var(--spacing-sm);
+  border: 1px solid var(--admin-border);
+  border-radius: var(--radius);
+  background: var(--admin-card);
+  font-size: 1rem;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.branch-selector select:focus {
+  border-color: var(--admin-primary);
+  box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.2);
+  outline: none;
+}
+
+/* ==========================================================================
+   SERVICE TABS
+   ========================================================================== */
+.service-tabs {
+  margin-bottom: var(--spacing-lg);
+}
+.service-tabs h2 {
+  margin-bottom: var(--spacing-sm);
+  color: var(--admin-secondary);
+  font-size: 1.25rem;
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+}
+.tabs button {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background: var(--admin-card);
+  border: 1px solid var(--admin-border);
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  color: var(--admin-secondary);
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition), color var(--transition);
+}
+.tabs button.active {
+  background: var(--admin-primary);
+  border-color: var(--admin-primary);
+  color: #fff;
+}
+.tabs button:not(.active):hover {
+  background: var(--admin-bg);
+}
+
+/* ==========================================================================
+   QUEUE CONTROLS
+   ========================================================================== */
+.queue-controls {
+  margin-bottom: var(--spacing-lg);
+}
+.controls-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: var(--spacing-sm);
+}
+.controls-grid .btn {
+  padding: var(--spacing-sm) 0;
+  font-size: 1rem;
+  border-radius: var(--radius);
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+.btn-primary {
+  background: var(--admin-primary);
+  color: #fff;
+  border: none;
+}
+.btn-outline {
+  background: transparent;
+  color: var(--admin-primary);
+  border: 1px solid var(--admin-primary);
+}
+.controls-grid .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+.btn-primary:hover {
+  background: var(--admin-primary-hover);
+}
+
+/* ==========================================================================
+   CURRENT STATUS DISPLAY
+   ========================================================================== */
+.current-status {
+  margin-bottom: var(--spacing-lg);
+}
+.current-status h2 {
+  margin-bottom: var(--spacing-sm);
+  color: var(--admin-secondary);
+  font-size: 1.25rem;
+}
+.status-display {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--admin-card);
+  border: 1px solid var(--admin-border);
+  border-radius: var(--radius);
+  padding: var(--spacing-md);
+}
+.status-display span {
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--admin-primary);
+}
+
+/* ==========================================================================
+   WAITING LIST TABLE
+   ========================================================================== */
+.waiting-list {
+  margin-bottom: var(--spacing-lg);
+}
+.waiting-list h2 {
+  margin-bottom: var(--spacing-sm);
+  color: var(--admin-secondary);
+  font-size: 1.25rem;
+}
+.table-wrapper {
+  overflow-x: auto;
+  background: var(--admin-card);
+  border: 1px solid var(--admin-border);
+  border-radius: var(--radius);
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.data-table th,
+.data-table td {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-bottom: 1px solid var(--admin-border);
+  text-align: left;
+  font-size: 0.9rem;
+}
+.data-table thead {
+  background: var(--admin-primary);
+  color: #fff;
+}
+.data-table tbody tr:hover {
+  background: var(--admin-bg);
+}
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ==========================================================================
+   RESPONSIVE ADJUSTMENTS
+   ========================================================================== */
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    left: -100%;
+    top: 0;
+    width: 220px;
+    transform: translateX(-100%);
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  .mobile-nav-toggle {
+    display: block;
+  }
+  .dashboard-content {
+    padding: var(--spacing-md);
+  }
+  .controls-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .tabs {
+    overflow-x: auto;
+  }
+  .branch-selector,
+  .service-tabs,
+  .queue-controls,
+  .current-status,
+  .waiting-list {
+    margin-left: var(--spacing-md);
+    margin-right: var(--spacing-md);
+  }
+}
+
+/* ==========================================================================
+   VISUALLY HIDDEN UTILITY
+   ========================================================================== */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   DROPDOWN (SELECT) STYLING
+   ========================================================================== */
+
+/* Dasar untuk semua <select> di area admin */
+.dashboard-content select,
+.form-group select {
+  appearance: none;                  /* Hilangkan styling bawaan browser */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  width: 100%;                       /* Lebar penuh container */
+  padding: var(--spacing-sm) var(--spacing-md);
+  padding-right: var(--spacing-lg); /* Ruang untuk ikon panah */
+  font-size: 1rem;
+  color: var(--admin-secondary);
+  background-color: var(--admin-card);
+  border: 1px solid var(--admin-border);
+  border-radius: var(--radius);
+  transition: border-color var(--transition), box-shadow var(--transition);
+  cursor: pointer;
+}
+
+/* Fokus state */
+.dashboard-content select:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--admin-primary);
+  box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.2);
+}
+
+/* Kontainer relative untuk panah custom */
+.select-wrapper {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+/* Ikon panah */
+.select-wrapper::after {
+  content: '▾';
+  position: absolute;
+  top: 50%;
+  right: var(--spacing-md);
+  transform: translateY(-50%);
+  font-size: 0.8rem;
+  color: var(--admin-gray-500);
+  pointer-events: none;
+}
+
+/* Jika butuh menangani multiple dropdown yang berbeda, bisa pakai class */
+.counter-selector .select-wrapper::after,
+.form-group.select-wrapper::after {
+  color: var(--admin-secondary);
+}
+
+/* Responsive tweak: pastikan padding kanan cukup di mobile */
+@media (max-width: 768px) {
+  .dashboard-content select,
+  .form-group select {
+    padding-right: var(--spacing-md);
+  }
+}

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — PQFlow Pro</title>
+
+  <!-- PWA Manifest & Favicon -->
+  <link rel="manifest" href="../../manifest.json" />
+  <link rel="icon" href="../../favicon.ico" />
+
+  <!-- Global Styles -->
+  <link rel="stylesheet" href="../../styles/style.css" />
+  <!-- Admin-specific Styles -->
+  <link rel="stylesheet" href="../../styles/admin/admin.css" />
+</head>
+<body>
+  <!-- Skip Link -->
+  <a href="#main-admin" class="skip-link">Skip to admin panel</a>
+
+  <div class="dashboard-layout">
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar" role="navigation">
+      <ul class="sidebar-menu">
+        <li><a href="index.html" class="active"><span aria-hidden="true">🗂️</span> Manage Queues</a></li>
+        <li><a href="dashboard.html"><span aria-hidden="true">📊</span> Overview</a></li>
+        <!-- <li><a href="history.html"><span aria-hidden="true">📁</span> History</a></li>
+        <li><a href="export.html"><span aria-hidden="true">⬇️</span> Export Data</a></li> -->
+        <li><a href="settings.html"><span aria-hidden="true">⚙️</span> Settings</a></li>
+      </ul>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main id="main-admin" class="dashboard-content" role="main">
+      <div class="container">
+        <h1>Manage Queues</h1>
+
+        <!-- Counter Selector -->
+        <section class="form-group counter-selector">
+          <label for="counter-select">Select Counter:</label>
+          <select id="counter-select" aria-label="Select counter">
+            <!-- JS injects <option value="counterId">Counter Label</option> -->
+          </select>
+        </section>
+
+        <!-- Service Tabs -->
+        <section class="service-tabs">
+          <h2>Services</h2>
+          <div id="service-tabs" class="tabs">
+            <!-- JS injects service buttons -->
+          </div>
+        </section>
+
+        <!-- Queue Controls -->
+        <section class="queue-controls">
+          <div class="controls-grid">
+            <button id="btn-call" class="btn btn-primary">Call Next</button>
+            <button id="btn-skip" class="btn btn-outline">Skip</button>
+            <button id="btn-reset" class="btn btn-outline">Reset</button>
+            <!-- <button id="btn-back" class="btn btn-outline">Back to Previous</button> -->
+          </div>
+        </section>
+
+        <!-- Current Status -->
+        <section class="current-status">
+          <h2>Current Number</h2>
+          <div class="status-display">
+            <span id="current-number">—</span>
+          </div>
+        </section>
+
+        <!-- Waiting List -->
+        <section class="waiting-list">
+          <h2>Waiting List</h2>
+          <div class="table-wrapper">
+            <table class="data-table" aria-describedby="waiting-list-desc">
+              <caption id="waiting-list-desc" class="visually-hidden">
+                List of waiting queue numbers with timestamp, priority, and source.
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col">Time</th>
+                  <th scope="col">Priority</th>
+                  <th scope="col">Source</th>
+                </tr>
+              </thead>
+              <tbody id="waiting-body">
+                <!-- JS injects rows -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Manual Check-In Mode
+        <section class="settings-section">
+          <h2>Manual Check-In</h2>
+          <p class="note">For walk-in customers: fill in name, select service & counter.</p>
+          <form id="manual-checkin-form" class="form-group">
+            <div class="form-group">
+              <label for="manual-name">Customer Name</label>
+              <input type="text" id="manual-name" placeholder="e.g. John Doe" required />
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Check In</button>
+            </div>
+          </form>
+        </section> -->
+
+      </div>
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a href="../../index.html" class="logo">PQFlow Pro</a>
+        <p>&copy; 2025 PQFlow Pro. All rights reserved.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="dashboard.html">Overview</a></li>
+          <li><a href="settings.html">Settings</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Language</h4>
+        <div class="footer-actions">
+          <button id="lang-en" class="lang-btn active" aria-pressed="true">EN</button>
+          <button id="lang-id" class="lang-btn" aria-pressed="false">ID</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+    <!-- ROUTE GUARD -->
+  <!-- <script>
+    firebase.auth().onAuthStateChanged(user => {
+      const p = window.location.pathname;
+      if (!user && p.includes('/pages/admin/')) {
+        window.location.replace('../auth/login.html');
+      }
+      if (user && p.includes('/pages/auth/')) {
+        window.location.replace('../admin/index.html');
+      }
+    });
+  </script> -->
+
+<!-- 1) Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+
+<!-- 2) Firestore Init -->
+<script src="../../scripts/firestore.js"></script>
+
+<!-- 3) Route Guard (pakai auth-guard.js, sudah meng-handle redirect) -->
+<script src="../../scripts/auth-guard.js"></script>
+
+<!-- 4) Auth Logic -->
+<script src="../../scripts/auth.js"></script>
+
+<!-- 5) Admin Panel Logic -->
+<script src="../../scripts/admin/admin.js"></script>
+
+<!-- 6) PWA/i18n/etc -->
+<script src="../../scripts/pwa.js"></script>
+
+
+</html>

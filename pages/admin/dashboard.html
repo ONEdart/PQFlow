@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — PQFlow Pro</title>
+
+  <link rel="manifest" href="../../manifest.json" />
+  <link rel="icon" href="../../favicon.ico" />
+
+  <link rel="stylesheet" href="../../styles/style.css" />
+  <link rel="stylesheet" href="../../styles/admin/dashboard.css" />
+</head>
+<body>
+  <a href="#main-dashboard" class="skip-link">Skip to main dashboard</a>
+
+  <div class="dashboard-layout">
+    <aside id="sidebar" class="sidebar" role="navigation">
+      <ul class="sidebar-menu">
+        <li><a href="index.html"><span aria-hidden="true">🗂️</span> Manage Queues</a></li>
+        <li><a href="dashboard.html" class="active"><span aria-hidden="true">📊</span> Overview</a></li>
+        <!-- <li><a href="history.html"><span aria-hidden="true">📁</span> History</a></li>
+        <li><a href="export.html"><span aria-hidden="true">⬇️</span> Export Data</a></li> -->
+        <li><a href="settings.html"><span aria-hidden="true">⚙️</span> Settings</a></li>
+      </ul>
+    </aside>
+
+    <main id="main-dashboard" class="dashboard-content" role="main">
+      <div class="container">
+        <h1>Dashboard Overview</h1>
+
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <h3>Total Counters</h3>
+            <p id="total-counters">—</p>
+          </div>
+          <div class="metric-card">
+            <h3>Today's Tickets</h3>
+            <p id="todays-tickets">—</p>
+          </div>
+          <div class="metric-card">
+            <h3>Pending Queues</h3>
+            <p id="pending-queues">—</p>
+          </div>
+        </div>
+
+        <section class="charts-section">
+          <div class="chart-card">
+            <h2>Daily Queue Volume</h2>
+            <canvas id="dailyQueueChart" aria-label="Daily queue volume chart"></canvas>
+          </div>
+          <div class="chart-card">
+            <h2>Counter Comparison</h2>
+            <canvas id="counterComparisonChart" aria-label="Counter comparison chart"></canvas>
+          </div>
+        </section>
+
+        <section class="table-section">
+          <h2>Recent Queue Activity</h2>
+          <div class="table-wrapper">
+            <table class="data-table" aria-describedby="recent-activity-desc">
+              <caption id="recent-activity-desc" class="visually-hidden">
+                Recent queue activity showing timestamp, counter, queue number, and status.
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Time</th>
+                  <th scope="col">Counter</th>
+                  <th scope="col">Queue #</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody id="recent-activity-body">
+                <!-- Injected via JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a href="../../index.html" class="logo">PQFlow Pro</a>
+        <p>&copy; 2025 PQFlow Pro. All rights reserved.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Manage Queues</a></li>
+          <li><a href="settings.html">Settings</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Language</h4>
+        <div class="footer-actions">
+          <button id="lang-en" class="lang-btn active" aria-pressed="true">EN</button>
+          <button id="lang-id" class="lang-btn" aria-pressed="false">ID</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+
+  <script src="../../scripts/firestore.js"></script>
+  <script src="../../scripts/auth-guard.js"></script>
+  <script src="../../scripts/auth.js"></script>
+  <script src="../../scripts/pwa.js"></script>
+  <script src="../../scripts/admin/dashboard.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</body>
+</html>
